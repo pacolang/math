@@ -44,8 +44,7 @@ creciente de filas de cualquier tipo `S`, con `#[derive(Schema)]`
 generando un accesor de columna tipado por campo. Ver
 [`docs/spec.md`](docs/spec.md) para la API completa.
 
-Según la [RFC 0030](https://github.com/pacolang/rfcs/blob/main/text/0030-repository-organization-and-stdlib-scope.md),
-que enmienda la [RFC 0011](https://github.com/pacolang/rfcs/blob/main/text/0011-data-analysis-stdlib.md),
+Según la [RFC 0015](https://github.com/pacolang/rfcs/blob/main/text/0015-standard-library-scope.md),
 `Matrix` y `DataFrame` no satisfacen ninguno de los cuatro criterios para
 permanecer en el `stdlib` de `paco`, así que viven aquí, como su propia
 biblioteca oficial, construida sobre
@@ -87,8 +86,8 @@ paco mod tidy
 ## Uso
 
 ```paco
-use tensor;
-use math;
+use github.com/pacolang/tensor;
+use github.com/pacolang/math;
 
 fn main() {
     // Multiplicación de matrices: la dimensión interna es probada igual por el tipo.
