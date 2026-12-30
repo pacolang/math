@@ -44,8 +44,7 @@ column of rows of any type `S`, with `#[derive(Schema)]` generating a
 typed column accessor per field. See [`docs/spec.md`](docs/spec.md) for
 the full API.
 
-Per [RFC 0030](https://github.com/pacolang/rfcs/blob/main/text/0030-repository-organization-and-stdlib-scope.md),
-which amends [RFC 0011](https://github.com/pacolang/rfcs/blob/main/text/0011-data-analysis-stdlib.md),
+Per [RFC 0015](https://github.com/pacolang/rfcs/blob/main/text/0015-standard-library-scope.md),
 `Matrix` and `DataFrame` satisfy none of the four criteria for staying in
 `paco`'s `stdlib`, so they live here instead, as their own official
 library, built on [`pacolang/tensor`](https://github.com/pacolang/tensor)
@@ -85,8 +84,8 @@ paco mod tidy
 ## Usage
 
 ```paco
-use tensor;
-use math;
+use github.com/pacolang/tensor;
+use github.com/pacolang/math;
 
 fn main() {
     // Matrix multiply: the inner dimension is proved equal by the type.
