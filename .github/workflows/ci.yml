@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3, the first that reads SHA-256 repositories
+        with:
+          path: math
+
+      - name: Checkout the compiler
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3, the first that reads SHA-256 repositories
+        with:
+          repository: pacolang/paco
+          ref: main
+          path: paco
+
+      - name: Cache Cargo builds
+        uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+        with:
+          workspaces: |
+            paco/compiler -> target
+            paco/runtime -> target
+
+      - name: Build the compiler
+        working-directory: paco/compiler
+        run: |
+          rustup show
+          cargo build -p paco-driver --no-default-features
+          echo "$PWD/target/debug" >> "$GITHUB_PATH"
+
+      - name: Test
+        working-directory: math
+        run: |
+          paco get
+          paco test
